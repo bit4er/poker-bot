@@ -1,0 +1,374 @@
+{
+  "engine_repo": "C:/Users/ASUS/Pokerbot/poker-bot",
+  "submission_repo": "C:/Users/ASUS/Pokerbot/poker-bot",
+  "submission_repo_status": "UNCONFIRMED. No sibling repository exists under C:/Users/ASUS/Pokerbot. The only repo is poker-bot (origin https://github.com/bit4er/poker-bot.git, one 'Initial commit'), which is most likely BOTH the engine copy and the official submission repo. Point this at a different folder if the submission repo lives elsewhere.",
+  "engine_pinned_head": "63af8740c6bd9d7ec6e896b05dec921883cd85a3",
+  "guard_roots": ["C:/Users/ASUS/Pokerbot/poker-bot", "C:/Users/ASUS/.git"],
+  "virtual_timeout_s": 1.0,
+  "sandbox_emulation": true,
+  "batch_size": 50,
+  "resources": {
+    "note": "Added after a run was killed by memory pressure. A run stops SAFELY (after committing its batch, exit code 3) when the machine's available memory falls below min_free_mb or this process grows above max_rss_mb. Override for one command with HX_MIN_FREE_MB / HX_MAX_RSS_MB.",
+    "min_free_mb": 1000,
+    "max_rss_mb": 1500
+  },
+
+  "fields": {
+    "EX13": {
+      "description": "The 12 bundled example bots plus the subject (13 entrants). The only field with audit anchors.",
+      "n": 13,
+      "pool": ["ex:*"]
+    },
+    "DUP28": {
+      "description": "28 entrants: the subject, two copies of each example, and 3 more drawn per seed (seeded). Four tables.",
+      "n": 28,
+      "pool": ["ex:*"]
+    },
+    "DUP50": {
+      "description": "50 entrants: the subject, four copies of each example, and 1 more drawn per seed (seeded). Seven tables.",
+      "n": 50,
+      "pool": ["ex:*"]
+    },
+    "COMPETENT13": {
+      "description": "The subject plus 12 non-trivial opponents: the rbb clone, both push/fold candidates, both pot-odds candidates, and 7 examples. A guard against over-fitting to the example field. HYPOTHESIS-only composition.",
+      "roster": ["cand:rbb", "cand:pushfold_static", "cand:pushfold_depth", "cand:potodds", "cand:potodds_minraise",
+                 "ex:call", "ex:go_all_in", "ex:raise_by_pot", "ex:go_all_in_on_pair", "ex:call_when_blind", "ex:raise_by_half_of_stack", "ex:default"]
+    },
+    "COMPETENT13_M1": {
+      "description": "COMPETENT13 with the two slow M0 equity bots replaced by their standalone-evaluator twins (cand:m1_potodds with MINRAISE=False is potodds, cand:m1_potodds is potodds_minraise; decision-for-decision identical, see reports/m1_parity.txt) so a tournament costs a fraction of the time. A NEW field identity: M0 COMPETENT13 rows are untouched.",
+      "roster": ["cand:rbb", "cand:pushfold_static", "cand:pushfold_depth", "cand:m1_potodds?MINRAISE=False", "cand:m1_potodds",
+                 "ex:call", "ex:go_all_in", "ex:raise_by_pot", "ex:go_all_in_on_pair", "ex:call_when_blind", "ex:raise_by_half_of_stack", "ex:default"]
+    },
+    "SYN_STATION13": {
+      "description": "SYNTHETIC: the subject against 12 calling stations (ex:call). Isolates value extraction. Says nothing about the real field.",
+      "roster": ["ex:call", "ex:call", "ex:call", "ex:call", "ex:call", "ex:call", "ex:call", "ex:call", "ex:call", "ex:call", "ex:call", "ex:call"]
+    },
+    "SYN_MANIAC13": {
+      "description": "SYNTHETIC: the subject against 12 maniacs (bots/syn_maniac.py: raise pot+to_call 70% of the time with any hand, never fold). Isolates call-down thresholds.",
+      "roster": ["cand:syn_maniac", "cand:syn_maniac", "cand:syn_maniac", "cand:syn_maniac", "cand:syn_maniac", "cand:syn_maniac", "cand:syn_maniac", "cand:syn_maniac", "cand:syn_maniac", "cand:syn_maniac", "cand:syn_maniac", "cand:syn_maniac"]
+    },
+    "SYN_NIT13": {
+      "description": "SYNTHETIC: the subject against 12 nits (bots/syn_nit.py: top ~10% hands only). Isolates steals and paying off tight ranges.",
+      "roster": ["cand:syn_nit", "cand:syn_nit", "cand:syn_nit", "cand:syn_nit", "cand:syn_nit", "cand:syn_nit", "cand:syn_nit", "cand:syn_nit", "cand:syn_nit", "cand:syn_nit", "cand:syn_nit", "cand:syn_nit"]
+    },
+    "SYN_OVERFOLD13": {
+      "description": "SYNTHETIC: the subject against 12 over-folders (bots/syn_overfolder.py: fold to any raise unless Chen>=11). Isolates the value of aggression.",
+      "roster": ["cand:syn_overfolder", "cand:syn_overfolder", "cand:syn_overfolder", "cand:syn_overfolder", "cand:syn_overfolder", "cand:syn_overfolder", "cand:syn_overfolder", "cand:syn_overfolder", "cand:syn_overfolder", "cand:syn_overfolder", "cand:syn_overfolder", "cand:syn_overfolder"]
+    },
+    "SYN_POTBET13": {
+      "description": "SYNTHETIC: the subject against 12 pot-sized bettors (bots/syn_potbettor.py). Isolates the response to big sizing and continuation bets.",
+      "roster": ["cand:syn_potbettor", "cand:syn_potbettor", "cand:syn_potbettor", "cand:syn_potbettor", "cand:syn_potbettor", "cand:syn_potbettor", "cand:syn_potbettor", "cand:syn_potbettor", "cand:syn_potbettor", "cand:syn_potbettor", "cand:syn_potbettor", "cand:syn_potbettor"]
+    },
+    "MIRROR_F13": {
+      "description": "PROXY FOR A FIELD OF EQUITY-BASED STUDENT BOTS: the subject against 12 copies of F (cand:m1_potodds?MARGIN=0.15). Slow (12 equity bots); small N only. Not the real field.",
+      "roster": ["cand:m1_potodds?MARGIN=0.15", "cand:m1_potodds?MARGIN=0.15", "cand:m1_potodds?MARGIN=0.15", "cand:m1_potodds?MARGIN=0.15", "cand:m1_potodds?MARGIN=0.15", "cand:m1_potodds?MARGIN=0.15", "cand:m1_potodds?MARGIN=0.15", "cand:m1_potodds?MARGIN=0.15", "cand:m1_potodds?MARGIN=0.15", "cand:m1_potodds?MARGIN=0.15", "cand:m1_potodds?MARGIN=0.15", "cand:m1_potodds?MARGIN=0.15"]
+    },
+    "SYN_MIX13": {
+      "description": "SYNTHETIC: the subject against a mix of 2 stations, 2 maniacs, 3 nits, 2 over-folders and 3 pot-sized bettors.",
+      "roster": ["ex:call", "ex:call", "cand:syn_maniac", "cand:syn_maniac", "cand:syn_nit", "cand:syn_nit", "cand:syn_nit", "cand:syn_overfolder", "cand:syn_overfolder", "cand:syn_potbettor", "cand:syn_potbettor", "cand:syn_potbettor"]
+    },
+    "ADV_TIGHT13": {
+      "description": "MISSION 2 (SYNTHETIC, P2 non-inferiority field): the subject against 4 nits, 4 over-folders and 4 pot-sized bettors, the three archetypes where W-F was -31..-37 in syndev.",
+      "roster": ["cand:syn_nit", "cand:syn_nit", "cand:syn_nit", "cand:syn_nit", "cand:syn_overfolder", "cand:syn_overfolder", "cand:syn_overfolder", "cand:syn_overfolder", "cand:syn_potbettor", "cand:syn_potbettor", "cand:syn_potbettor", "cand:syn_potbettor"]
+    },
+    "MIRROR_MIX13": {
+      "description": "MISSION 2 (PROXY FOR EQUITY-BASED STUDENT BOTS, not the real field): the subject against 12 equity bots of the F family with different strictness (4 x margin 0.15, 4 x 0.25, 4 x 0.05). Slow.",
+      "roster": ["cand:m1_potodds?MARGIN=0.15", "cand:m1_potodds?MARGIN=0.15", "cand:m1_potodds?MARGIN=0.15", "cand:m1_potodds?MARGIN=0.15", "cand:m1_potodds?MARGIN=0.25", "cand:m1_potodds?MARGIN=0.25", "cand:m1_potodds?MARGIN=0.25", "cand:m1_potodds?MARGIN=0.25", "cand:m1_potodds?MARGIN=0.05", "cand:m1_potodds?MARGIN=0.05", "cand:m1_potodds?MARGIN=0.05", "cand:m1_potodds?MARGIN=0.05"]
+    },
+    "SMALLN6": {
+      "description": "MISSION 2: small-field regime, 6 entrants (the subject and 5 bundled examples drawn per seed, seeded). One table.",
+      "n": 6,
+      "pool": ["ex:*"]
+    },
+    "ADV_COMP13": {
+      "description": "MISSION 2 (config-only tougher mix, same bot families as COMPETENT13_M1 plus margin variants and synthetic archetypes; not the real field): 2 x rbb, both push/fold bots, equity bots with and without the open rule at margins 0.10-0.25, a pot-sized bettor, a nit, raise_by_pot and default.",
+      "roster": ["cand:rbb", "cand:rbb", "cand:pushfold_static", "cand:pushfold_depth", "cand:m1_potodds?MINRAISE=False,MARGIN=0.15", "cand:m1_potodds?MINRAISE=False,MARGIN=0.25", "cand:m1_potodds?MARGIN=0.10", "cand:m1_potodds?MARGIN=0.20", "cand:syn_potbettor", "cand:syn_nit", "ex:raise_by_pot", "ex:default"]
+    }
+  },
+
+  "experiments": {
+    "m2_smoke": {
+      "description": "MISSION 2 smoke: one worker, tiny windows on the new fields and the PENDING/MARGIN arms, to exercise every new field and measure memory before any real run (block m2smoke, never evidence).",
+      "block": "m2smoke",
+      "baseline": "cand:ovn3_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn3_potodds?VALUE_EQ=0.7,PENDING_W=0.5", "cand:ovn3_potodds?VALUE_EQ=0.7,MARGIN=0.2"],
+      "fields": {"EX13": 50, "ADV_COMP13": 20, "SMALLN6": 50, "MIRROR_MIX13": 10, "ADV_TIGHT13": 50, "DUP50": 4},
+      "workers": 1,
+      "batch_size": 50
+    },
+    "smoke": {
+      "description": "Tiny trust-building run. NOT a bake-off.",
+      "block": "smoke",
+      "baseline": "submission",
+      "bots": ["cand:rbb", "cand:pushfold_static", "cand:pushfold_depth", "cand:potodds", "cand:potodds_minraise"],
+      "fields": {"EX13": 10, "DUP28": 2, "DUP50": 2},
+      "workers": 1
+    },
+    "bakeoff": {
+      "description": "M0 bake-off: every candidate and the current myAI on the same seeds. Seeds are a development block, not a confirmation block.",
+      "block": "m0dev",
+      "baseline": "submission",
+      "bots": ["cand:rbb", "cand:pushfold_static", "cand:pushfold_depth", "cand:potodds", "cand:potodds_minraise"],
+      "fields": {"EX13": 1000, "DUP28": 1000},
+      "workers": 6
+    },
+    "m1_screen": {
+      "description": "M1 stage 1 (exploratory screen, see m1/PREREGISTRATION.md): the M1 control, the M0 potodds_minraise snapshot, the rbb clone and 16 one-factor variants of the control, 600 seeds per field. Seeds belong to development block m1dev.",
+      "block": "m1dev",
+      "baseline": "cand:m1_potodds",
+      "bots": ["snap:potodds_minraise-f0a2959cd5b1", "cand:rbb",
+               "cand:m1_potodds?MARGIN=0.0", "cand:m1_potodds?MARGIN=0.025", "cand:m1_potodds?MARGIN=0.1", "cand:m1_potodds?MARGIN=0.15",
+               "cand:m1_potodds?TRIALS_PRE=100,TRIALS_POST=100", "cand:m1_potodds?TRIALS_PRE=1000,TRIALS_POST=1000", "cand:m1_potodds?EXACT_RIVER=True",
+               "cand:m1_potodds?MINRAISE=False", "cand:m1_potodds?MINRAISE_EQ=0.4", "cand:m1_potodds?MINRAISE_EQ=0.5",
+               "cand:m1_potodds?SHORT_BB=12.0,SHORT_EQ=0.0", "cand:m1_potodds?SHORT_BB=12.0,SHORT_EQ=0.4", "cand:m1_potodds?SHORT_BB=25.0,SHORT_EQ=0.4",
+               "cand:m1_potodds?RANGE_PCT=30.0", "cand:m1_potodds?RANGE_PCT=50.0", "cand:m1_potodds?RANGE_PCT=70.0"],
+      "fields": {"EX13": 600, "DUP28": 600, "COMPETENT13_M1": 600},
+      "workers": 8
+    },
+    "m1_replicate": {
+      "description": "M1 stage 2 (rules R1-R3 in m1/PREREGISTRATION.md): the 10 variants that advanced under R1 (m1/advancing.json), the control and both references, extended to seeds 0..2599 of m1dev. Only seeds 600..2599 are analysed for decisions (analysis/analyze_m1.py --start 600 --end 2600); the pooled numbers this command prints are exploratory.",
+      "block": "m1dev",
+      "baseline": "cand:m1_potodds",
+      "bots": ["snap:potodds_minraise-f0a2959cd5b1", "cand:rbb",
+               "cand:m1_potodds?MARGIN=0.0", "cand:m1_potodds?MARGIN=0.025", "cand:m1_potodds?MARGIN=0.1", "cand:m1_potodds?MARGIN=0.15",
+               "cand:m1_potodds?MINRAISE=False", "cand:m1_potodds?MINRAISE_EQ=0.4", "cand:m1_potodds?MINRAISE_EQ=0.5",
+               "cand:m1_potodds?RANGE_PCT=30.0", "cand:m1_potodds?RANGE_PCT=50.0", "cand:m1_potodds?RANGE_PCT=70.0"],
+      "fields": {"EX13": 2600, "DUP28": 2600, "COMPETENT13_M1": 2600},
+      "workers": 1,
+      "batch_size": 50
+    },
+    "port_regress": {
+      "description": "Port regression (submission_candidate/myAI.py): the standalone port as baseline against the frozen F reference (cand:m1_potodds?MARGIN=0.15, expected IDENTICAL seed by seed), the M1 control, the M0 potodds_minraise snapshot and the rbb clone. Development block portdev: fresh seeds, never used for a decision, NOT a confirmation window.",
+      "block": "portdev",
+      "baseline": "file:C:/Users/ASUS/Pokerbot/harness/submission_candidate/myAI.py",
+      "bots": ["cand:m1_potodds?MARGIN=0.15", "cand:m1_potodds", "snap:potodds_minraise-f0a2959cd5b1", "cand:rbb"],
+      "fields": {"EX13": 1000, "DUP28": 1000, "COMPETENT13_M1": 1000},
+      "workers": 4,
+      "batch_size": 50
+    },
+    "ovn_screen": {
+      "description": "Overnight programme stage 1 (overnight/PREREGISTRATION_OVERNIGHT.md, rule S1): 13 one-factor arms against the frozen F (MARGIN=0.15), seeds 0..799 of block ovndev in EX13 and COMPETENT13_M1. Exploratory screen, never used as evidence.",
+      "block": "ovndev",
+      "baseline": "cand:m1_potodds?MARGIN=0.15",
+      "bots": ["cand:m1_potodds?MARGIN=0.2", "cand:m1_potodds?MARGIN=0.25", "cand:m1_potodds?MARGIN=0.3",
+               "cand:ovn_potodds?MINRAISE_EQ=0.4", "cand:ovn_potodds?MINRAISE_EQ=0.3", "cand:ovn_potodds?MINRAISE_REL=1.0",
+               "cand:ovn_potodds?MARGIN=0.05,MARGIN_MULT=0.5", "cand:ovn_potodds?MARGIN=0.0,MARGIN_MULT=0.375",
+               "cand:ovn_potodds?VALUE_EQ=0.7", "cand:ovn_potodds?VALUE_EQ=0.7,RERAISE_EQ=0.85",
+               "cand:ovn_potodds?MARGIN_SHORT=0.05", "cand:ovn_potodds?MARGIN_SHORT=0.25",
+               "cand:m1_potodds?MARGIN=0.0"],
+      "fields": {"EX13": 800, "COMPETENT13_M1": 800},
+      "workers": 6,
+      "batch_size": 50
+    },
+    "ovn_stage2": {
+      "description": "Overnight programme stage 2 (rules S2-S4): the 4 arms that advanced under S1 and F, on FRESH seeds: EX13 k 800..2799, DUP28 k 0..1999, COMPETENT13_M1 k 800..1799 (seeds 0..799 already stored from the screen are skipped and not analysed).",
+      "block": "ovndev",
+      "baseline": "cand:m1_potodds?MARGIN=0.15",
+      "bots": ["cand:ovn_potodds?VALUE_EQ=0.7", "cand:ovn_potodds?VALUE_EQ=0.7,RERAISE_EQ=0.85", "cand:ovn_potodds?MINRAISE_REL=1.0", "cand:ovn_potodds?MINRAISE_EQ=0.3"],
+      "fields": {"EX13": 2800, "DUP28": 2000, "COMPETENT13_M1": 1800},
+      "workers": 6,
+      "batch_size": 50
+    },
+    "ovn_syn": {
+      "description": "DESCRIPTIVE robustness (synthetic and proxy fields, block syndev): the stage-2 winner W (VALUE_EQ=0.7) against F. Attributes gains or leaks to mechanisms; supports no claim about the real field and selects nothing.",
+      "block": "syndev",
+      "baseline": "cand:m1_potodds?MARGIN=0.15",
+      "bots": ["cand:ovn_potodds?VALUE_EQ=0.7"],
+      "fields": {"SYN_STATION13": 600, "SYN_MANIAC13": 600, "SYN_NIT13": 600, "SYN_OVERFOLD13": 600, "SYN_POTBET13": 600, "SYN_MIX13": 600, "MIRROR_F13": 300},
+      "workers": 6,
+      "batch_size": 50
+    },
+    "ovn_port_regress": {
+      "description": "Regression of the standalone port of W (overnight/candidate_next/myAI.py, to be created) on fresh development block ovnport: expected IDENTICAL to the W reference seed by seed; compared with the deployed F port, the M1 control and rbb.",
+      "block": "ovnport",
+      "baseline": "file:C:/Users/ASUS/Pokerbot/harness/overnight/candidate_next/myAI.py",
+      "bots": ["cand:ovn_potodds?VALUE_EQ=0.7", "file:C:/Users/ASUS/Pokerbot/harness/submission_candidate/myAI.py", "cand:m1_potodds", "cand:rbb"],
+      "fields": {"EX13": 500, "DUP28": 500, "COMPETENT13_M1": 500},
+      "workers": 6,
+      "batch_size": 50
+    },
+    "ovn2_screen": {
+      "description": "Programme O2 stage 1 (EXPLORATORY, experimental candidates; overnight/PREREGISTRATION_O2.md): refinements and combinations of W (VALUE_EQ=0.7) using bots/ovn2_potodds.py, seeds 0..799 of block ovn2dev in EX13 and COMPETENT13_M1. Control = W.",
+      "block": "ovn2dev",
+      "baseline": "cand:ovn_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn2_potodds?VALUE_EQ=0.7,MINRAISE_REL=1.0", "cand:ovn2_potodds?VALUE_EQ=0.7,VALUE_FRAC=1.0", "cand:ovn2_potodds?VALUE_EQ=0.7,VALUE2_EQ=0.85,VALUE2_FRAC=1.0",
+               "cand:ovn2_potodds?VALUE_EQ=0.7,VALUE_PRE_EQ=0.6", "cand:ovn2_potodds?VALUE_EQ=0.6", "cand:ovn2_potodds?VALUE_EQ=0.8",
+               "cand:ovn2_potodds?VALUE_EQ=0.7,VALUE_FRAC=0.5", "cand:ovn2_potodds?VALUE_EQ=0.7,MARGIN=0.1", "cand:ovn2_potodds?VALUE_EQ=0.7,MARGIN=0.2"],
+      "fields": {"EX13": 800, "COMPETENT13_M1": 800},
+      "workers": 6,
+      "batch_size": 50
+    },
+    "ovn2_stage2": {
+      "description": "Programme O2 stage 2 (EXPERIMENTAL, fresh seeds of block ovn2dev): the one arm that advanced under S1 (W with MARGIN=0.2) against the control W: EX13 k 800..1799, DUP28 k 0..1199, COMPETENT13_M1 k 800..1399.",
+      "block": "ovn2dev",
+      "baseline": "cand:ovn_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn2_potodds?VALUE_EQ=0.7,MARGIN=0.2"],
+      "fields": {"EX13": 1800, "DUP28": 1200, "COMPETENT13_M1": 1400},
+      "workers": 6,
+      "batch_size": 50
+    },
+    "m2_screen": {
+      "description": "MISSION 2 M2-B1 screen (EXPLORATORY, never evidence; mission2/PREREGISTRATION_M2.md sha dc121526...): arms A1 (MARGIN=0.2), A2 (VALUE_FRAC=1.0 + 1.5x tier at 0.85), A3 (PENDING_W=0.5) against control W (ovn3 default VALUE_EQ=0.7), block m2dev seeds 0..1199 in EX13 and COMPETENT13_M1.",
+      "block": "m2dev",
+      "baseline": "cand:ovn3_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn3_potodds?VALUE_EQ=0.7,MARGIN=0.2",
+               "cand:ovn3_potodds?VALUE_EQ=0.7,VALUE_FRAC=1.0,VALUE2_EQ=0.85,VALUE2_FRAC=1.5",
+               "cand:ovn3_potodds?VALUE_EQ=0.7,PENDING_W=0.5"],
+      "fields": {"EX13": 1200, "COMPETENT13_M1": 1200},
+      "workers": 4,
+      "batch_size": 50
+    },
+    "m3_screen": {
+      "description": "MISSION 3 M3-1 screen (EXPLORATORY, never evidence; mission3/PREREGISTRATION_M3.md): arms FBR78, FBJAM, S2, POS50, POS35, RELPRE of bots/ovn4_potodds.py against control W (ovn4 default VALUE_EQ=0.7), block m3dev seeds 0..1199 in EX13 and COMPETENT13_M1.",
+      "block": "m3dev",
+      "baseline": "cand:ovn4_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn4_potodds?VALUE_EQ=0.7,RERAISE_EQ=0.78,RERAISE_POST_ONLY=True",
+               "cand:ovn4_potodds?VALUE_EQ=0.7,RERAISE_EQ=0.70,RERAISE_POST_ONLY=True,RERAISE_JAM_SPR=1.0",
+               "cand:ovn4_potodds?VALUE_EQ=0.7,SHOVE_MARGIN=0.05",
+               "cand:ovn4_potodds?VALUE_EQ=0.7,OPEN_PCT=50,OPEN_K=4",
+               "cand:ovn4_potodds?VALUE_EQ=0.7,OPEN_PCT=35,OPEN_K=4",
+               "cand:ovn4_potodds?VALUE_EQ=0.7,MINRAISE_REL=1.0,MINRAISE_REL_PRE_ONLY=True"],
+      "fields": {"EX13": 1200, "COMPETENT13_M1": 1200},
+      "workers": 4,
+      "batch_size": 50
+    },
+    "m3_stage2": {
+      "description": "MISSION 3 M3-2 (EXPERIMENTAL, fresh block m3s2; mission3/PREREGISTRATION_M3.md): the one arm that advanced under M3-1 (POS50 = ovn4 OPEN_PCT=50,OPEN_K=4) against control W (ovn4 default VALUE_EQ=0.7): EX13 3000, COMPETENT13_M1 2000, DUP28 1500 pairs, plus descriptive guard fields ADV_TIGHT13 600 and MIRROR_MIX13 300.",
+      "block": "m3s2",
+      "baseline": "cand:ovn4_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn4_potodds?VALUE_EQ=0.7,OPEN_PCT=50,OPEN_K=4"],
+      "fields": {"EX13": 3000, "COMPETENT13_M1": 2000, "DUP28": 1500, "ADV_TIGHT13": 600, "MIRROR_MIX13": 300},
+      "workers": 4,
+      "batch_size": 50
+    },
+    "m3b_diag": {
+      "description": "MISSION 3 M3-B decomposition diagnostic (EXPLORATORY, never evidence; mission3/PREREGISTRATION_M3B.md): why W loses to ADV_TIGHT13. Control W; arms D0 no value raise, D1 VALUE_FRAC=0.5, D2 VALUE_EQ=0.85. Block m3diag, ADV_TIGHT13 seeds 0..999.",
+      "block": "m3diag",
+      "baseline": "cand:ovn4_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn4_potodds",
+               "cand:ovn4_potodds?VALUE_EQ=0.7,VALUE_FRAC=0.5",
+               "cand:ovn4_potodds?VALUE_EQ=0.85"],
+      "fields": {"ADV_TIGHT13": 1000},
+      "workers": 4,
+      "batch_size": 50
+    },
+    "m3c_v85": {
+      "description": "MISSION 3 M3-C (EXPERIMENTAL, fresh block m3c; mission3/PREREGISTRATION_M3C.md): arm V85 = ovn4 VALUE_EQ=0.85 against control W (ovn4 VALUE_EQ=0.7). ADV_TIGHT13 1500, EX13 1500, COMPETENT13_M1 1000, SMALLN6 1000, MIRROR_MIX13 600, ADV_COMP13 1000, DUP50 600.",
+      "block": "m3c",
+      "baseline": "cand:ovn4_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn4_potodds?VALUE_EQ=0.85"],
+      "fields": {"ADV_TIGHT13": 1500, "EX13": 1500, "COMPETENT13_M1": 1000, "SMALLN6": 1000, "MIRROR_MIX13": 600, "ADV_COMP13": 1000, "DUP50": 600},
+      "workers": 4,
+      "batch_size": 50
+    },
+    "m7_parity": {
+      "description": "MISSION 7 parity check (EXPLORATORY, never evidence; mission7/PREREGISTRATION_M7_A1.md): ovn6 with the barrel switches unset must equal ovn4 W seed by seed (arm 1 expected IDENTICAL, 0 differing pairs); arm 2 is B1 and is expected to differ only where a 2nd/3rd value raise is blocked. Block m7par.",
+      "block": "m7par",
+      "baseline": "cand:ovn4_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn6_potodds?VALUE_EQ=0.7",
+               "cand:ovn6_potodds?VALUE_EQ=0.7,BARREL2_EQ=0.82,BARREL3_EQ=0.89"],
+      "fields": {"EX13": 60, "ADV_TIGHT13": 60, "COMPETENT13_M1": 30},
+      "workers": 2,
+      "batch_size": 30
+    },
+    "m7_screen1": {
+      "description": "MISSION 7 stage-1 screen (EXPLORATORY, never evidence; mission7/PREREGISTRATION_M7.md + _A1.md): BARREL family arms B1 (0.82/0.89), B2 (0.85/0.95), B3 (one value raise per hand) of bots/ovn6_potodds.py against control W (ovn6 VALUE_EQ=0.7), block m7s1 seeds 0..N-1: ADV_TIGHT13 600, COMPETENT13_M1 600, EX13 600, ADV_COMP13 300.",
+      "block": "m7s1",
+      "baseline": "cand:ovn6_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn6_potodds?VALUE_EQ=0.7,BARREL2_EQ=0.82,BARREL3_EQ=0.89",
+               "cand:ovn6_potodds?VALUE_EQ=0.7,BARREL2_EQ=0.85,BARREL3_EQ=0.95",
+               "cand:ovn6_potodds?VALUE_EQ=0.7,BARREL2_EQ=2.0"],
+      "fields": {"ADV_TIGHT13": 600, "COMPETENT13_M1": 600, "EX13": 600, "ADV_COMP13": 300},
+      "workers": 4,
+      "batch_size": 50
+    },
+    "m7_parity2": {
+      "description": "MISSION 7 parity check 2 (EXPLORATORY, never evidence; mission7/PREREGISTRATION_M7_A2.md): ovn7 with every TIGHT_*/BARREL* switch unset must equal ovn4 W seed by seed (arm 1 expected IDENTICAL); arm 2 is T3 (no value raise in tight tables), which can differ only when the tight gate fires. Block m7par2.",
+      "block": "m7par2",
+      "baseline": "cand:ovn4_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn7_potodds?VALUE_EQ=0.7",
+               "cand:ovn7_potodds?VALUE_EQ=0.7,TIGHT_L=0.22,TIGHT_VALUE_EQ=2.0"],
+      "fields": {"EX13": 60, "ADV_TIGHT13": 60, "SMALLN6": 60, "COMPETENT13_M1": 30},
+      "workers": 4,
+      "batch_size": 30
+    },
+    "m7_screen3": {
+      "description": "MISSION 7 stage-1 screen 3 (EXPLORATORY, never evidence; mission7/PREREGISTRATION_M7.md + _A2.md): TIGHT-TABLE GATE arms T1, T2, T3 of bots/ovn7_potodds.py against control W (ovn7 VALUE_EQ=0.7), fresh block m7s3 seeds 0..N-1: ADV_TIGHT13 600, COMPETENT13_M1 600, EX13 600, ADV_COMP13 300, SMALLN6 600.",
+      "block": "m7s3",
+      "baseline": "cand:ovn7_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn7_potodds?VALUE_EQ=0.7,TIGHT_L=0.22,TIGHT_BARREL2_EQ=0.82,TIGHT_BARREL3_EQ=0.89",
+               "cand:ovn7_potodds?VALUE_EQ=0.7,TIGHT_L=0.22,TIGHT_VALUE_EQ=0.85",
+               "cand:ovn7_potodds?VALUE_EQ=0.7,TIGHT_L=0.22,TIGHT_VALUE_EQ=2.0"],
+      "fields": {"ADV_TIGHT13": 600, "COMPETENT13_M1": 600, "EX13": 600, "ADV_COMP13": 300, "SMALLN6": 600},
+      "workers": 4,
+      "batch_size": 50
+    },
+    "m7_parity3": {
+      "description": "MISSION 7 parity check 3 (EXPLORATORY, never evidence; mission7/PREREGISTRATION_M7_A3.md): ovn8 with MINBET_PRICED unset must equal ovn4 W seed by seed (arm 1 expected IDENTICAL); arm 2 is U1. Block m7par3.",
+      "block": "m7par3",
+      "baseline": "cand:ovn4_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn8_potodds?VALUE_EQ=0.7",
+               "cand:ovn8_potodds?VALUE_EQ=0.7,MINBET_PRICED=True"],
+      "fields": {"EX13": 60, "COMPETENT13_M1": 40, "SMALLN6": 60},
+      "workers": 4,
+      "batch_size": 20
+    },
+    "m7_screen4": {
+      "description": "MISSION 7 stage-1 screen 4 (EXPLORATORY, never evidence; mission7/PREREGISTRATION_M7.md + _A3.md): MINBET family arms U1, U2 of bots/ovn8_potodds.py against control W (ovn8 VALUE_EQ=0.7), fresh block m7s4: COMPETENT13_M1 600, ADV_COMP13 600, EX13 600, SMALLN6 600, ADV_TIGHT13 300.",
+      "block": "m7s4",
+      "baseline": "cand:ovn8_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn8_potodds?VALUE_EQ=0.7,MINBET_PRICED=True",
+               "cand:ovn8_potodds?VALUE_EQ=0.7,MINBET_PRICED=True,MINBET_MARGIN=0.05"],
+      "fields": {"COMPETENT13_M1": 600, "ADV_COMP13": 600, "EX13": 600, "SMALLN6": 600, "ADV_TIGHT13": 300},
+      "workers": 4,
+      "batch_size": 50
+    },
+    "m7_parity4": {
+      "description": "MISSION 7 parity check 4 (EXPLORATORY, never evidence; mission7/PREREGISTRATION_M7_A4.md): ovn9 with MINBET_ADAPT unset must equal ovn4 W seed by seed (arm 1 expected IDENTICAL); arm 2 is A1. Block m7par4.",
+      "block": "m7par4",
+      "baseline": "cand:ovn4_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn9_potodds?VALUE_EQ=0.7",
+               "cand:ovn9_potodds?VALUE_EQ=0.7,MINBET_ADAPT=True"],
+      "fields": {"EX13": 60, "COMPETENT13_M1": 40, "ADV_COMP13": 20, "SMALLN6": 60},
+      "workers": 4,
+      "batch_size": 20
+    },
+    "m7_screen5": {
+      "description": "MISSION 7 stage-1 screen 5 (EXPLORATORY, never evidence; mission7/PREREGISTRATION_M7.md + _A4.md): ADAPTIVE MIN-BET arms A1, A2 of bots/ovn9_potodds.py against control W (ovn9 VALUE_EQ=0.7), fresh block m7s6: COMPETENT13_M1 600, ADV_COMP13 600, EX13 600, SMALLN6 600.",
+      "block": "m7s6",
+      "baseline": "cand:ovn9_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn9_potodds?VALUE_EQ=0.7,MINBET_ADAPT=True",
+               "cand:ovn9_potodds?VALUE_EQ=0.7,MINBET_ADAPT=True,MINBET_MARGIN=0.05"],
+      "fields": {"COMPETENT13_M1": 600, "ADV_COMP13": 600, "EX13": 600, "SMALLN6": 600},
+      "workers": 4,
+      "batch_size": 50
+    },
+    "m7_stage2_mb": {
+      "description": "MISSION 7 larger fresh-seed test (EXPERIMENTAL; mission7/PREREGISTRATION_M7_A5.md, a disclosed departure: A2 failed its screen underpowered): arm A2 = ovn9 MINBET_ADAPT=True,MINBET_MARGIN=0.05 against control W (ovn9 VALUE_EQ=0.7), fresh block m7s7: COMPETENT13_M1 2500, ADV_COMP13 2500, EX13 1000, SMALLN6 1000, MIRROR_MIX13 400, ADV_TIGHT13 400.",
+      "block": "m7s7",
+      "baseline": "cand:ovn9_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn9_potodds?VALUE_EQ=0.7,MINBET_ADAPT=True,MINBET_MARGIN=0.05"],
+      "fields": {"COMPETENT13_M1": 2500, "ADV_COMP13": 2500, "EX13": 1000, "SMALLN6": 1000, "MIRROR_MIX13": 400, "ADV_TIGHT13": 400},
+      "workers": 6,
+      "batch_size": 50
+    },
+    "m7_replicate_mb": {
+      "description": "MISSION 7 replication (EXPERIMENTAL; mission7/PREREGISTRATION_M7_A6.md; run ONLY if rules C1-C3 of addendum A5 hold on block m7s7): arm A2 = ovn9 MINBET_ADAPT=True,MINBET_MARGIN=0.05 against control W (ovn9 VALUE_EQ=0.7), fresh block m7c1: COMPETENT13_M1 2500, ADV_COMP13 2500, EX13 1000, SMALLN6 1000, MIRROR_MIX13 400, ADV_TIGHT13 400.",
+      "block": "m7c1",
+      "baseline": "cand:ovn9_potodds?VALUE_EQ=0.7",
+      "bots": ["cand:ovn9_potodds?VALUE_EQ=0.7,MINBET_ADAPT=True,MINBET_MARGIN=0.05"],
+      "fields": {"COMPETENT13_M1": 2500, "ADV_COMP13": 2500, "EX13": 1000, "SMALLN6": 1000, "MIRROR_MIX13": 400, "ADV_TIGHT13": 400},
+      "workers": 6,
+      "batch_size": 50
+    },
+    "m7_port_parity": {
+      "description": "MISSION 7 standalone-port parity (EXPLORATORY, never evidence; PREREGISTRATION_M7_A6.md): mission7/candidates/w_mbadapt/myAI.py (sha256 33cb80e3...19bb, generated from the frozen W by make_port_mbadapt.py) against the research arm A2 (ovn9 MINBET_ADAPT=True,MINBET_MARGIN=0.05) seed by seed on fresh block m7par5: every pair must be tied (identical decisions).",
+      "block": "m7par5",
+      "baseline": "cand:ovn9_potodds?VALUE_EQ=0.7,MINBET_ADAPT=True,MINBET_MARGIN=0.05",
+      "bots": ["file:C:/Users/ASUS/Pokerbot/harness/mission7/candidates/w_mbadapt/myAI.py"],
+      "fields": {"COMPETENT13_M1": 150, "ADV_COMP13": 150, "MIRROR_MIX13": 40, "EX13": 60, "SMALLN6": 60},
+      "workers": 6,
+      "batch_size": 25
+    }
+  }
+}
